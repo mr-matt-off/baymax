@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>Medical Assistant - Delta Bots International</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style data-purpose="background-styles">
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(180deg, #8ba1b9 0%, #6f86a3 100%);
+            height: 100vh;
+            width: 100vw;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+        }
+
+        .tech-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L100 25 L100 75 L50 100 L0 75 L0 25 Z' fill='none' stroke='white' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 80px 80px;
+        }
+
+        .data-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .node-pulse {
+            animation: pulse 4s infinite ease-in-out;
+        }
+    </style>
+    <style data-purpose="layout-positioning">
+        .main-container {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 15vh;
+            z-index: 10;
+        }
+
+        .input-container {
+            width: 85%;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BEGIN: Background Elements -->
+    <div class="tech-pattern"></div>
+    <div class="data-overlay"></div>
+
+    <!-- Complex Circuitry Layer 1 (Top Right) -->
+    <svg class="absolute top-0 right-0 w-full h-full opacity-30 pointer-events-none"
+        preserveaspectratio="xMidYMin slice" viewbox="0 0 400 600">
+        <g fill="none" stroke="white" stroke-width="0.8">
+            <path d="M400,50 L320,50 L280,90 L200,90 M350,20 L350,120 L310,160 M250,0 L250,60 L210,100"></path>
+            <path d="M380,200 L300,200 L260,240 L260,320"></path>
+            <path d="M400,350 L340,350 L300,390 L200,390"></path>
+            <circle class="node-pulse" cx="320" cy="50" fill="white" r="2.5"></circle>
+            <circle cx="280" cy="90" fill="white" r="2"></circle>
+            <circle cx="310" cy="160" fill="white" r="2.5"></circle>
+            <circle cx="260" cy="320" fill="white" r="2"></circle>
+            <rect fill="white" height="3" opacity="0.6" width="15" x="360" y="80"></rect>
+            <rect fill="white" height="3" opacity="0.6" width="15" x="360" y="88"></rect>
+        </g>
+    </svg>
+
+    <!-- Complex Circuitry Layer 2 (Bottom Left) -->
+    <svg class="absolute bottom-0 left-0 w-full h-1/2 opacity-20 pointer-events-none"
+        preserveaspectratio="xMinYMax slice" viewbox="0 0 400 400">
+        <g fill="none" stroke="white" stroke-width="0.6">
+            <path d="M0,350 L80,350 L120,310 L200,310"></path>
+            <path d="M50,400 L50,320 L90,280"></path>
+            <circle class="node-pulse" cx="120" cy="310" fill="white" r="2"></circle>
+            <circle cx="90" cy="280" fill="white" r="1.5"></circle>
+            <path d="M150,250 L165,260 L165,280 L150,290 L135,280 L135,260 Z" opacity="0.4"></path>
+            <path d="M180,220 L195,230 L195,250 L180,260 L165,250 L165,230 Z" opacity="0.4"></path>
+        </g>
+    </svg>
+
+    <!-- Data Nodes Overlay -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[15%] left-[20%] w-1 h-1 bg-white rounded-full node-pulse shadow-[0_0_8px_white]"></div>
+        <div class="absolute top-[40%] right-[15%] w-1.5 h-1.5 bg-white rounded-full node-pulse shadow-[0_0_10px_white]" style="animation-delay: 1s"></div>
+        <div class="absolute top-[65%] left-[35%] w-1 h-1 bg-white rounded-full node-pulse shadow-[0_0_8px_white]" style="animation-delay: 2.5s"></div>
+    </div>
+    <!-- END: Background Elements -->
+
+    <!-- BEGIN: Main Interface -->
+    <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <div class="w-[85vw] h-[85vw] max-w-[700px] max-h-[700px] rounded-full opacity-40 blur-[100px]"
+            style="background: radial-gradient(circle, rgba(147, 197, 253, 0.7) 0%, rgba(147, 197, 253, 0) 75%);"></div>
+    </div>
+
+    <main class="main-container">
+        <div class="input-container" data-purpose="search-interaction">
+            <div class="relative flex items-center">
+                <input aria-label="Como posso ajudar?"
+                    class="w-full bg-white/10 backdrop-blur-md border border-white/40 rounded-2xl py-4 px-6 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all text-lg font-light"
+                    placeholder="Como posso ajudar?" type="text" />
+                <!-- Stethoscope Icon -->
+                <div class="absolute right-5 text-white/70">
+                    <svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="1.5" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4.5 16.5c-1.5 1.26-2 3-2 3s4.5 0 5-3"></path>
+                        <path d="M8 10c0 3 3 5 3 5s3-2 3-5"></path>
+                        <path d="M11 15v5.5a1.5 1.5 0 0 0 3 0V15"></path>
+                        <path d="M3 10a5 5 0 0 1 10 0v1a2 2 0 0 0 2 2h3.5"></path>
+                        <path d="M7 10h4"></path>
+                        <circle cx="18.5" cy="13" r="2.5"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- END: Main Interface -->
+
+    
+    
+    <script src="script.js"></script>
+</body>
+
+</html>
